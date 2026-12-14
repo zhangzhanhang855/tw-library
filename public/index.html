@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全屏代理预览</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #000;
+    }
+
+    /* 全屏 iframe */
+    #proxy-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* 液态玻璃悬浮导航条组件 */
+    .glass-nav {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      
+      /* 液态玻璃核心视觉样式 */
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 30px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2),
+                  inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+      
+      transition: all 0.3s ease;
+    }
+
+    .glass-nav:hover {
+      background: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.3),
+                  inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    }
+
+    /* 按钮基础样式 */
+    .glass-btn {
+      background: transparent;
+      border: none;
+      outline: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      color: #1d1d1f;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .glass-btn:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .glass-btn:active {
+      transform: scale(0.92);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    /* 图标样式 */
+    .glass-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 液态玻璃悬浮按钮组件 -->
+  <div class="glass-nav">
+    <button class="glass-btn" id="btn-back" title="后退" onclick="goBack()">
+      <svg viewBox="0 0 24 24">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="glass-btn" id="btn-forward" title="前进" onclick="goForward()">
+      <svg viewBox="0 0 24 24">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 嵌入代理页面的主视图框 -->
+  <iframe id="proxy-frame" src="/proxy"></iframe>
+
+  <script>
+    const iframe = document.getElementById('proxy-frame');
+
+    // 后退功能
+    function goBack() {
+      try {
+        iframe.contentWindow.history.back();
+      } catch (e) {
+        window.history.back();
+      }
+    }
+
+    // 前进功能
+    function goForward() {
+      try {
+        iframe.contentWindow.history.forward();
+      } catch (e) {
+        window.history.forward();
+      }
+    }
+  </script>
+</body>
+</html>
