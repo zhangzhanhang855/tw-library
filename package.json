@@ -1,0 +1,13 @@
+{
+  "name": "reverse-proxy-viewer",
+  "version": "1.0.0",
+  "description": "全屏反向代理与导航控制系统",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "http-proxy-middleware": "^2.0.6"
+  }
+}
